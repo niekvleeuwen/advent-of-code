@@ -1,9 +1,11 @@
 import pathlib
 from itertools import combinations
 
+
 def read_input() -> list[str]:
     with open(pathlib.Path(__file__).parent.resolve() / "input.txt") as f:
         return [list(i) for i in f.read().splitlines()]
+
 
 def main():
     input_lst = read_input()

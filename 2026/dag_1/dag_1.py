@@ -1,9 +1,11 @@
 from collections import Counter
 import math
 
+
 def read_input() -> list[str]:
     with open("input.txt") as f:
         return f.read().splitlines()
+
 
 def main():
     input_lst = read_input()
@@ -14,6 +16,7 @@ def main():
 
     print(f"Part 1: {math.prod(most_common)}")
     print(f"Part 2: {math.prod(least_common)}")
-    
+
+
 if __name__ == "__main__":
     main()
