@@ -7,10 +7,7 @@ from matplotlib import path
 
 def read_input(file_path: Path) -> list[list[int]]:
     with open(file_path) as f:
-        return [
-            [int(x) for x in line.split(",")]
-            for line in f.read().splitlines()
-        ]
+        return [[int(x) for x in line.split(",")] for line in f.read().splitlines()]
 
 
 def rectangle_other_corners(p1, p2):
@@ -46,11 +43,13 @@ def calc_bounds(corners, step=10):
     random.shuffle(boundary)
     return boundary
 
+
 def within_bounds(poly_path, points: list[tuple[int, int]]) -> bool:
     for point in points:
         if not poly_path.contains_point(point, radius=1):
             return False
     return True
+
 
 def solution(poly: list[list[int]]) -> None:
     poly_path = path.Path(poly + [poly[0]])
@@ -76,6 +75,7 @@ def solution(poly: list[list[int]]) -> None:
 
     print(f"Part 1: {largest_rectangle_area_p1}")
     print(f"Part 2: {largest_rectangle_area_p2}")
+
 
 @click.command()
 # test flag
